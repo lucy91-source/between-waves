@@ -2,21 +2,343 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Between Waves</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f7f2ed;
-      color: #423b3a;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Between Waves</title>
+
+<style>
+:root {
+  --cream:#F7F3EE;
+  --rose:#C99791;
+  --dark:#39434A;
+  --blue:#A9BBC1;
+  --white:#FFFFFF;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--cream);
+  color:var(--dark);
+}
+header {
+  background:#E8DEDA;
+  padding:28px 20px;
+  text-align:center;
+}
+header h1 {
+  font-family:Georgia,serif;
+  font-size:32px;
+  font-weight:normal;
+  margin:8px 0;
+}
+header p {margin:6px 0;color:#68747A}
+main {max-width:700px;margin:auto;padding:18px}
+h2 {font-family:Georgia,serif;font-weight:normal}
+.card {
+  background:var(--white);
+  border-radius:16px;
+  padding:18px;
+  margin-bottom:16px;
+  box-shadow:0 2px 10px #00000008;
+}
+.card h2 {margin-top:0}
+button {
+  border:0;
+  background:var(--rose);
+  color:white;
+  padding:12px 16px;
+  border-radius:10px;
+  margin:4px;
+  cursor:pointer;
+}
+button.secondary {
+  background:#E8DEDA;
+  color:var(--dark);
+}
+button:active {opacity:.7}
+input {
+  padding:12px;
+  border:1px solid #ddd;
+  border-radius:9px;
+  width:100%;
+  margin:7px 0;
+  font-size:15px;
+}
+nav {
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  justify-content:center;
+  margin:15px 0;
+}
+nav button {font-size:12px}
+.small {font-size:13px;color:#7B8589}
+.mood {display:flex;flex-wrap:wrap;gap:5px}
+.task {
+  padding:10px 0;
+  border-bottom:1px solid #eee;
+}
+.done {text-decoration:line-through;color:#999}
+.timer {
+  font-size:38px;
+  text-align:center;
+  font-family:Georgia,serif;
+  padding:12px;
+}
+footer {
+  text-align:center;
+  padding:25px;
+  color:#899397;
+  font-size:12px;
+}
+</style>
 </head>
+
 <body>
+
+<header>
+  <p>YOUR LIFE. YOUR PEOPLE. YOUR PACE.</p>
   <h1>Between Waves</h1>
-  <p>A little space to stay connected, wherever life takes you.</p>
+  <p>Together, even when life happens apart.</p>
+</header>
+
+<main>
+
+<nav>
+  <button onclick="go('day')">My Day</button>
+  <button onclick="go('us')">Us & Zak</button>
+  <button onclick="go('mila')">Mila & Me</button>
+  <button onclick="go('me')">My Wellbeing</button>
+  <button onclick="go('focus')">My Projects</button>
+</nav>
+
+<section class="card" id="day">
+  <p class="small" id="today"></p>
+  <h2>Welcome back 🌷</h2>
+  <p>One thing at a time. You don't have to do everything today.</p>
+  <h3>What kind of day are we having?</h3>
+  <button class="secondary" onclick="mode('Full Wave')">🌤 Full Wave</button>
+  <button class="secondary" onclick="mode('Gentle Wave')">🌿 Gentle Wave</button>
+  <button class="secondary" onclick="mode('Still Waters')">🌙 Still Waters</button>
+  <p id="modeMessage" class="small">Choose the pace that feels right today.</p>
+</section>
+
+<section class="card">
+  <h2>🌷 A moment for you</h2>
+  <p>How are you feeling right now?</p>
+  <div class="mood">
+    <button onclick="checkin('Good 😊')">Good</button>
+    <button onclick="checkin('Okay 🌤')">Okay</button>
+    <button onclick="checkin('Low ☁️')">Low</button>
+    <button onclick="checkin('Overwhelmed 🌧')">Overwhelmed</button>
+    <button onclick="checkin('Tired 🌙')">Tired</button>
+  </div>
+  <p id="moodResult" class="small">Your check-in is private.</p>
+</section>
+
+<section class="card" id="us">
+  <h2>❤️ You & Zak</h2>
+  <p>Distance changes the routine, not the importance of connection.</p>
+  <p><b>Today's connection ideas</b></p>
+  <ul>
+    <li>Send a thoughtful good-morning message.</li>
+    <li>Ask about one thing happening at work.</li>
+    <li>Plan a call when both of you are available.</li>
+    <li>Share one little moment from your day.</li>
+  </ul>
+  <button onclick="suggest()">Give me a conversation idea</button>
+  <p id="suggestion" class="small"></p>
+  <p class="small">Time-zone scheduling and shared reminders will be added in a later version.</p>
+</section>
+
+<section class="card" id="mila">
+  <h2>🌸 Mila & Me</h2>
+  <p>Little routines. Little moments. Big memories.</p>
+  <ul>
+    <li>Morning preparation</li>
+    <li>Meals and lunchboxes</li>
+    <li>School and activities</li>
+    <li>Bath and bedtime</li>
+    <li>Special Mommy & Me time</li>
+  </ul>
+  <button onclick="activity()">Suggest an activity</button>
+  <p id="activityIdea" class="small"></p>
+</section>
+
+<section class="card" id="me">
+  <h2>🌿 Pause & Breathe</h2>
+  <p>You deserve a moment that belongs only to you.</p>
+  <p><b>Try this breathing exercise:</b></p>
+  <p>Inhale gently for 4 seconds. Exhale slowly for 6 seconds. Repeat comfortably for one minute. Stop if you feel uncomfortable.</p>
+  <button onclick="breathe()">Start a breathing moment</button>
+  <p id="breathing" class="small"></p>
+  <button class="secondary" onclick="encourage()">I need some encouragement</button>
+  <p id="encouragement"></p>
+</section>
+
+<section class="card" id="focus">
+  <h2>✨ My Projects & Focus</h2>
+  <p>Work on what matters, without losing yourself in it.</p>
+  <input id="project" placeholder="What are you working on?">
+  <div class="timer" id="timer">25:00</div>
+  <p style="text-align:center">A gentle 25-minute focus session.</p>
+  <div style="text-align:center">
+    <button onclick="startTimer()">Start focus</button>
+    <button class="secondary" onclick="pauseTimer()">Pause</button>
+    <button class="secondary" onclick="resetTimer()">Reset</button>
+  </div>
+  <p id="focusMessage" class="small"></p>
+</section>
+
+<section class="card">
+  <h2>📝 Remember For Me</h2>
+  <p>Put it down here so you don't have to keep it all in your head.</p>
+  <input id="taskInput" placeholder="Something I need to remember...">
+  <button onclick="addTask()">Add reminder</button>
+  <div id="tasks"></div>
+</section>
+
+<section class="card">
+  <h2>🌊 A little reminder</h2>
+  <p>You are allowed to pause. You are allowed to begin again. Progress doesn't have to look perfect.</p>
+</section>
+
+</main>
+
+<footer>
+  BETWEEN WAVES · ONE WAVE AT A TIME
+</footer>
+
+<script>
+document.getElementById("today").textContent =
+  new Date().toLocaleDateString(undefined,{
+    weekday:"long",day:"numeric",month:"long",year:"numeric"
+  });
+
+function go(id) {
+  document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
+
+function mode(value) {
+  document.getElementById("modeMessage").textContent =
+    "Today's mode: " + value + ". Your pace is allowed to change.";
+}
+
+function checkin(value) {
+  document.getElementById("moodResult").textContent =
+    "Thank you for checking in. You chose: " + value +
+    ". Take today one step at a time.";
+}
+
+const conversations = [
+  "What's been the best part of your workday?",
+  "What are you looking forward to this week?",
+  "Tell me something that made you laugh today.",
+  "What's one thing you'd love us to do together?",
+  "How can I make your day a little easier?",
+  "What have you been thinking about lately?"
+];
+
+function suggest() {
+  document.getElementById("suggestion").textContent =
+    conversations[Math.floor(Math.random()*conversations.length)];
+}
+
+const activities = [
+  "Make a little storybook together.",
+  "Have a living-room dance party.",
+  "Draw pictures of your favourite animals.",
+  "Build a blanket fort and read a story.",
+  "Make homemade playdough.",
+  "Go on a little nature treasure hunt."
+];
+
+function activity() {
+  document.getElementById("activityIdea").textContent =
+    activities[Math.floor(Math.random()*activities.length)];
+}
+
+function breathe() {
+  document.getElementById("breathing").textContent =
+    "Breathe in gently... 1, 2, 3, 4. Now breathe out slowly... 1, 2, 3, 4, 5, 6. Repeat at your own pace.";
+}
+
+function encourage() {
+  const messages = [
+    "You don't have to solve everything today.",
+    "Small steps still move you forward.",
+    "Rest is part of progress.",
+    "You are allowed to make space for yourself.",
+    "You can begin again without starting from zero."
+  ];
+  document.getElementById("encouragement").textContent =
+    messages[Math.floor(Math.random()*messages.length)];
+}
+
+let seconds = 1500;
+let timerInterval = null;
+
+function updateTimer() {
+  const mins = Math.floor(seconds/60);
+  const secs = seconds%60;
+  document.getElementById("timer").textContent =
+    String(mins).padStart(2,"0")+":"+
+    String(secs).padStart(2,"0");
+}
+
+function startTimer() {
+  if(timerInterval) return;
+  document.getElementById("focusMessage").textContent =
+    "Your focus session has started. Remember to take a break.";
+  timerInterval = setInterval(() => {
+    if(seconds > 0) {
+      seconds--;
+      updateTimer();
+    } else {
+      pauseTimer();
+      document.getElementById("focusMessage").textContent =
+        "Your focus session is complete. Time for a little break!";
+    }
+  },1000);
+}
+
+function pauseTimer() {
+  clearInterval(timerInterval);
+  timerInterval = null;
+  document.getElementById("focusMessage").textContent =
+    "Focus paused. You can continue when you're ready.";
+}
+
+function resetTimer() {
+  pauseTimer();
+  seconds = 1500;
+  updateTimer();
+}
+
+function addTask() {
+  const input = document.getElementById("taskInput");
+  if(!input.value.trim()) return;
+  const task = document.createElement("div");
+  task.className = "task";
+
+  const label = document.createElement("span");
+  label.textContent = input.value + " ";
+  label.style.cursor = "pointer";
+  label.onclick = () => label.classList.toggle("done");
+
+  const remove = document.createElement("button");
+  remove.textContent = "×";
+  remove.className = "secondary";
+  remove.onclick = () => task.remove();
+
+  task.appendChild(label);
+  task.appendChild(remove);
+  document.getElementById("tasks").appendChild(task);
+  input.value = "";
+}
+</script>
+
 </body>
 </html>
 

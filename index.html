@@ -5,92 +5,345 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Between Waves</title>
+<meta name="theme-color" content="#FAF5F2">
 
 <style>
 :root {
-  --cream:#F7F3EE;
-  --rose:#C99791;
-  --dark:#39434A;
-  --blue:#A9BBC1;
-  --white:#FFFFFF;
+  --velvet: #594568;
+  --moon: #E8DDCB;
+  --ivy: #718DAA;
+  --blush: #F2DDE0;
+  --orchid: #B58BBE;
+  --lemon: #F6EDB8;
+  --peach: #F3C6AE;
+  --cotton: #FAF5F2;
+
+  --background: var(--cotton);
+  --accent: var(--orchid);
+  --ink: #443A47;
+  --muted: #817985;
+  --surface: #FFFFFF;
+  --soft: #F4EDF3;
+  --border: #EAE2E9;
 }
-* {box-sizing:border-box}
+
+* {
+  box-sizing: border-box;
+}
+
 body {
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:var(--cream);
-  color:var(--dark);
+  margin: 0;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  background: var(--background);
+  color: var(--ink);
+  line-height: 1.55;
+  transition: background .3s ease;
 }
-header {
-  background:#E8DEDA;
-  padding:28px 20px;
-  text-align:center;
+
+button, input, textarea {
+  font: inherit;
 }
-header h1 {
-  font-family:Georgia,serif;
-  font-size:32px;
-  font-weight:normal;
-  margin:8px 0;
-}
-header p {margin:6px 0;color:#68747A}
-main {max-width:700px;margin:auto;padding:18px}
-h2 {font-family:Georgia,serif;font-weight:normal}
-.card {
-  background:var(--white);
-  border-radius:16px;
-  padding:18px;
-  margin-bottom:16px;
-  box-shadow:0 2px 10px #00000008;
-}
-.card h2 {margin-top:0}
+
 button {
-  border:0;
-  background:var(--rose);
-  color:white;
-  padding:12px 16px;
-  border-radius:10px;
-  margin:4px;
-  cursor:pointer;
+  cursor: pointer;
 }
-button.secondary {
-  background:#E8DEDA;
-  color:var(--dark);
+
+header {
+  padding: 28px 20px 20px;
+  background: var(--surface);
+  text-align: center;
+  border-bottom: 1px solid var(--border);
 }
-button:active {opacity:.7}
-input {
-  padding:12px;
-  border:1px solid #ddd;
-  border-radius:9px;
-  width:100%;
-  margin:7px 0;
-  font-size:15px;
+
+.logo {
+  color: var(--velvet);
+  font-family: Georgia, serif;
+  font-size: 30px;
+  letter-spacing: 1px;
+  margin: 0;
 }
-nav {
-  display:flex;
-  flex-wrap:wrap;
-  gap:6px;
-  justify-content:center;
-  margin:15px 0;
+
+.tagline {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 5px 0 0;
 }
-nav button {font-size:12px}
-.small {font-size:13px;color:#7B8589}
-.mood {display:flex;flex-wrap:wrap;gap:5px}
-.task {
-  padding:10px 0;
-  border-bottom:1px solid #eee;
+
+main {
+  max-width: 850px;
+  margin: auto;
+  padding: 18px 15px 55px;
 }
-.done {text-decoration:line-through;color:#999}
+
+.intro {
+  text-align: center;
+  padding: 20px 8px;
+}
+
+.intro h2 {
+  font-family: Georgia, serif;
+  font-size: 25px;
+  font-weight: normal;
+  margin: 0 0 7px;
+  color: var(--velvet);
+}
+
+.intro p {
+  color: var(--muted);
+  margin: 0;
+  font-size: 14px;
+}
+
+.section-heading {
+  font-family: Georgia, serif;
+  font-size: 21px;
+  font-weight: normal;
+  color: var(--velvet);
+  margin: 0 0 12px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 19px;
+  padding: 19px;
+  margin-bottom: 17px;
+  box-shadow: 0 3px 13px rgba(70,50,70,.045);
+}
+
+.mode-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.mode {
+  border: 2px solid transparent;
+  border-radius: 15px;
+  padding: 14px 9px;
+  text-align: left;
+  min-height: 125px;
+  color: var(--ink);
+  position: relative;
+  transition: .2s ease;
+}
+
+.mode strong {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+
+.mode small {
+  display: block;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.mode .active-label {
+  display: none;
+  font-size: 10px;
+  font-weight: bold;
+  margin-top: 9px;
+  letter-spacing: .5px;
+}
+
+.mode.selected {
+  border: 3px solid var(--velvet);
+  box-shadow: 0 3px 12px rgba(60,40,70,.14);
+  transform: translateY(-2px);
+}
+
+.mode.selected .active-label {
+  display: block;
+}
+
+.full-mode {
+  background: var(--lemon);
+}
+
+.gentle-mode {
+  background: var(--ivy);
+  color: white;
+}
+
+.still-mode {
+  background: var(--velvet);
+  color: white;
+}
+
+.mode-status {
+  margin-top: 14px;
+  padding: 15px;
+  border-radius: 13px;
+  background: var(--soft);
+  border-left: 5px solid var(--accent);
+}
+
+.mode-status strong {
+  display: block;
+  margin-bottom: 3px;
+}
+
+.mode-status p {
+  margin: 0;
+  font-size: 13px;
+}
+
+.mode-support {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.primary-button {
+  border: 0;
+  border-radius: 30px;
+  padding: 11px 18px;
+  background: var(--velvet);
+  color: white;
+  font-weight: bold;
+}
+
+.secondary-button {
+  border: 1px solid var(--border);
+  border-radius: 25px;
+  padding: 9px 15px;
+  background: white;
+  color: var(--velvet);
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--orchid);
+  outline-offset: 3px;
+}
+
+textarea, input[type="text"] {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 12px;
+  background: var(--cotton);
+  color: var(--ink);
+  margin: 7px 0 10px;
+}
+
+textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.task-row {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.task-row:last-child {
+  border-bottom: 0;
+}
+
+.task-row input {
+  accent-color: var(--velvet);
+  width: 18px;
+  height: 18px;
+}
+
+.task-row.done span {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.small-note {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.pill {
+  display: inline-block;
+  border-radius: 20px;
+  background: var(--blush);
+  color: var(--velvet);
+  padding: 5px 10px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.two-column {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.feature-card {
+  border-radius: 15px;
+  padding: 15px;
+  background: var(--soft);
+  margin-bottom: 10px;
+}
+
+.feature-card h3 {
+  margin: 0 0 5px;
+  font-size: 16px;
+}
+
+.feature-card p {
+  font-size: 13px;
+  margin: 0;
+  color: var(--muted);
+}
+
+.breath-circle {
+  width: 115px;
+  height: 115px;
+  border-radius: 50%;
+  margin: 18px auto;
+  background: var(--blush);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--velvet);
+  font-family: Georgia, serif;
+  font-size: 15px;
+  transition: transform 4s ease-in-out;
+}
+
+.breath-circle.expand {
+  transform: scale(1.25);
+}
+
 .timer {
-  font-size:38px;
-  text-align:center;
-  font-family:Georgia,serif;
-  padding:12px;
+  font-size: 43px;
+  font-family: Georgia, serif;
+  text-align: center;
+  color: var(--velvet);
+  margin: 10px;
 }
+
 footer {
-  text-align:center;
-  padding:25px;
-  color:#899397;
-  font-size:12px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  padding: 20px;
+}
+
+@media (max-width: 560px) {
+  .mode-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mode {
+    min-height: 0;
+    padding: 13px;
+  }
+
+  .two-column {
+    grid-template-columns: 1fr;
+  }
 }
 </style>
 </head>
@@ -98,247 +351,368 @@ footer {
 <body>
 
 <header>
-  <p>YOUR LIFE. YOUR PEOPLE. YOUR PACE.</p>
-  <h1>Between Waves</h1>
-  <p>Together, even when life happens apart.</p>
+  <h1 class="logo">Between Waves</h1>
+  <p class="tagline">Find your rhythm. Stay connected. Make room for yourself.</p>
 </header>
 
 <main>
 
-<nav>
-  <button onclick="go('day')">My Day</button>
-  <button onclick="go('us')">Us & Zak</button>
-  <button onclick="go('mila')">Mila & Me</button>
-  <button onclick="go('me')">My Wellbeing</button>
-  <button onclick="go('focus')">My Projects</button>
-</nav>
-
-<section class="card" id="day">
-  <p class="small" id="today"></p>
-  <h2>Welcome back 🌷</h2>
-  <p>One thing at a time. You don't have to do everything today.</p>
-  <h3>What kind of day are we having?</h3>
-  <button class="secondary" onclick="mode('Full Wave')">🌤 Full Wave</button>
-  <button class="secondary" onclick="mode('Gentle Wave')">🌿 Gentle Wave</button>
-  <button class="secondary" onclick="mode('Still Waters')">🌙 Still Waters</button>
-  <p id="modeMessage" class="small">Choose the pace that feels right today.</p>
-</section>
-
-<section class="card">
-  <h2>🌷 A moment for you</h2>
-  <p>How are you feeling right now?</p>
-  <div class="mood">
-    <button onclick="checkin('Good 😊')">Good</button>
-    <button onclick="checkin('Okay 🌤')">Okay</button>
-    <button onclick="checkin('Low ☁️')">Low</button>
-    <button onclick="checkin('Overwhelmed 🌧')">Overwhelmed</button>
-    <button onclick="checkin('Tired 🌙')">Tired</button>
+  <div class="intro">
+    <h2>A little space to find your balance</h2>
+    <p>You don't have to carry everything in your head.</p>
   </div>
-  <p id="moodResult" class="small">Your check-in is private.</p>
-</section>
 
-<section class="card" id="us">
-  <h2>❤️ You & Zak</h2>
-  <p>Distance changes the routine, not the importance of connection.</p>
-  <p><b>Today's connection ideas</b></p>
-  <ul>
-    <li>Send a thoughtful good-morning message.</li>
-    <li>Ask about one thing happening at work.</li>
-    <li>Plan a call when both of you are available.</li>
-    <li>Share one little moment from your day.</li>
-  </ul>
-  <button onclick="suggest()">Give me a conversation idea</button>
-  <p id="suggestion" class="small"></p>
-  <p class="small">Time-zone scheduling and shared reminders will be added in a later version.</p>
-</section>
+  <section class="card">
+    <h2 class="section-heading">What kind of support do you need today?</h2>
+    <p class="small-note">Choose the level of support that fits your day. You can change it whenever you need to.</p>
 
-<section class="card" id="mila">
-  <h2>🌸 Mila & Me</h2>
-  <p>Little routines. Little moments. Big memories.</p>
-  <ul>
-    <li>Morning preparation</li>
-    <li>Meals and lunchboxes</li>
-    <li>School and activities</li>
-    <li>Bath and bedtime</li>
-    <li>Special Mommy & Me time</li>
-  </ul>
-  <button onclick="activity()">Suggest an activity</button>
-  <p id="activityIdea" class="small"></p>
-</section>
+    <div class="mode-grid">
 
-<section class="card" id="me">
-  <h2>🌿 Pause & Breathe</h2>
-  <p>You deserve a moment that belongs only to you.</p>
-  <p><b>Try this breathing exercise:</b></p>
-  <p>Inhale gently for 4 seconds. Exhale slowly for 6 seconds. Repeat comfortably for one minute. Stop if you feel uncomfortable.</p>
-  <button onclick="breathe()">Start a breathing moment</button>
-  <p id="breathing" class="small"></p>
-  <button class="secondary" onclick="encourage()">I need some encouragement</button>
-  <p id="encouragement"></p>
-</section>
+      <button class="mode full-mode" id="fullButton" onclick="setMode('full')">
+        <strong>☀️ Full Wave</strong>
+        <small>When everything is happening at once.</small>
+        <span class="active-label">✓ ACTIVE MODE</span>
+      </button>
 
-<section class="card" id="focus">
-  <h2>✨ My Projects & Focus</h2>
-  <p>Work on what matters, without losing yourself in it.</p>
-  <input id="project" placeholder="What are you working on?">
-  <div class="timer" id="timer">25:00</div>
-  <p style="text-align:center">A gentle 25-minute focus session.</p>
-  <div style="text-align:center">
-    <button onclick="startTimer()">Start focus</button>
-    <button class="secondary" onclick="pauseTimer()">Pause</button>
-    <button class="secondary" onclick="resetTimer()">Reset</button>
-  </div>
-  <p id="focusMessage" class="small"></p>
-</section>
+      <button class="mode gentle-mode" id="gentleButton" onclick="setMode('gentle')">
+        <strong>🌊 Gentle Wave</strong>
+        <small>When you need a manageable rhythm.</small>
+        <span class="active-label">✓ ACTIVE MODE</span>
+      </button>
 
-<section class="card">
-  <h2>📝 Remember For Me</h2>
-  <p>Put it down here so you don't have to keep it all in your head.</p>
-  <input id="taskInput" placeholder="Something I need to remember...">
-  <button onclick="addTask()">Add reminder</button>
-  <div id="tasks"></div>
-</section>
+      <button class="mode still-mode" id="stillButton" onclick="setMode('still')">
+        <strong>🌙 Still Waters</strong>
+        <small>When it's time to slow down and regroup.</small>
+        <span class="active-label">✓ ACTIVE MODE</span>
+      </button>
 
-<section class="card">
-  <h2>🌊 A little reminder</h2>
-  <p>You are allowed to pause. You are allowed to begin again. Progress doesn't have to look perfect.</p>
-</section>
+    </div>
+
+    <div class="mode-status" id="modeStatus">
+      <strong id="modeTitle">☀️ Your current mode: Full Wave</strong>
+      <p id="modeDescription">There's a lot happening. I'll help you carry it, one thing at a time.</p>
+      <div class="mode-support" id="supportLevel">HIGH SUPPORT · Organise, prioritise and stay on track.</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="section-heading">Today's focus</h2>
+    <p id="dailyMessage">Let's get everything out of your head and into a plan.</p>
+    <div class="feature-card">
+      <h3 id="priorityHeading">Your priorities</h3>
+      <p id="priorityMessage">We'll break the busy day into manageable steps.</p>
+    </div>
+    <p class="small-note">You can change your mode at any point. Your day doesn't have to stay the same.</p>
+  </section>
+
+  <section class="card">
+    <h2 class="section-heading">Remember For Me</h2>
+    <p class="small-note">Capture something before it slips your mind.</p>
+    <input id="taskInput" type="text" placeholder="What do you need to remember?">
+    <button class="primary-button" onclick="addTask()">+ Add reminder</button>
+    <div id="taskList" style="margin-top:12px;"></div>
+    <p class="small-note">Prototype note: reminders currently stay in this browser session only.</p>
+  </section>
+
+  <section class="card">
+    <h2 class="section-heading">A moment for me</h2>
+    <p>How are you feeling right now?</p>
+    <div class="two-column">
+      <button class="secondary-button" onclick="checkIn('Good')">😊 Good</button>
+      <button class="secondary-button" onclick="checkIn('Okay')">🙂 Okay</button>
+      <button class="secondary-button" onclick="checkIn('Overwhelmed')">😵 Overwhelmed</button>
+      <button class="secondary-button" onclick="checkIn('Low energy')">🌧️ Low energy</button>
+    </div>
+    <p id="checkinMessage" class="small-note" aria-live="polite"></p>
+  </section>
+
+  <section class="card">
+    <h2 class="section-heading">You & Zak ❤️</h2>
+    <div class="feature-card">
+      <h3>Stay connected, even from a distance</h3>
+      <p>Small moments of connection can help you feel part of each other's day.</p>
+    </div>
+    <p><strong>Today's connection idea</strong></p>
+    <p id="connectionIdea">Send a good morning message or ask about one thing happening in his day.</p>
+    <button class="secondary-button" onclick="newConnectionIdea()">Give me another idea</button>
+    <p class="small-note">Future features: time-zone-aware reminders, shared check-ins and optional video-call planning.</p>
+  </section>
+
+  <section class="card">
+    <h2 class="section-heading">Mila & Me 🌷</h2>
+    <div class="feature-card">
+      <h3>A little moment together</h3>
+      <p id="milaIdea">Make up a little story together, with Mila choosing the characters.</p>
+    </div>
+    <button class="secondary-button" onclick="newMilaIdea()">Another activity idea</button>
+  </section>
+
+  <section class="card">
+    <h2 class="section-heading">Pause & Breathe</h2>
+    <p class="small-note">A little breathing space, whenever you need it.</p>
+    <div class="breath-circle" id="breathCircle">Breathe in</div>
+    <p id="breathText" style="text-align:center;">Take a comfortable breath. There is no rush.</p>
+    <div style="text-align:center;">
+      <button class="primary-button" onclick="startBreathing()">Start breathing exercise</button>
+      <button class="secondary-button" onclick="stopBreathing()">Stop</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="section-heading">My Projects & Focus</h2>
+    <p class="small-note">Give one thing your attention at a time.</p>
+    <div class="timer" id="timer">25:00</div>
+    <div style="text-align:center;">
+      <button class="primary-button" onclick="startTimer()">Start</button>
+      <button class="secondary-button" onclick="pauseTimer()">Pause</button>
+      <button class="secondary-button" onclick="resetTimer()">Reset</button>
+    </div>
+    <p class="small-note" style="text-align:center;">Use this time for a project, a task or a moment of focus.</p>
+  </section>
+
+  <section class="card">
+    <h2 class="section-heading">A little reminder</h2>
+    <p id="encouragement">You don't have to do everything at once. One thing at a time is still progress.</p>
+    <button class="secondary-button" onclick="newEncouragement()">Another reminder</button>
+  </section>
 
 </main>
 
 <footer>
-  BETWEEN WAVES · ONE WAVE AT A TIME
+  Between Waves · Find your rhythm, one wave at a time. 🌙
 </footer>
 
 <script>
-document.getElementById("today").textContent =
-  new Date().toLocaleDateString(undefined,{
-    weekday:"long",day:"numeric",month:"long",year:"numeric"
+const modes = {
+  full: {
+    title: "☀️ Your current mode: Full Wave",
+    description: "There's a lot happening. I'll help you carry it, one thing at a time.",
+    support: "HIGH SUPPORT · Organise, prioritise and stay on track.",
+    message: "Let's get everything out of your head and into a plan.",
+    priorityHeading: "Let's organise the moving pieces",
+    priorityMessage: "Capture everything, identify what matters first and tackle one step at a time.",
+    background: "#FAF5F2",
+    accent: "#B58BBE"
+  },
+
+  gentle: {
+    title: "🌊 Your current mode: Gentle Wave",
+    description: "There's room to breathe. Let's keep a comfortable rhythm.",
+    support: "BALANCED SUPPORT · Maintain routines and focus on a few priorities.",
+    message: "Let's keep today steady, without trying to do too much.",
+    priorityHeading: "Choose your important priorities",
+    priorityMessage: "Let's focus on a few meaningful tasks and leave room for yourself.",
+    background: "#FAF5F2",
+    accent: "#718DAA"
+  },
+
+  still: {
+    title: "🌙 Your current mode: Still Waters",
+    description: "You don't have to do it all today. Let's take care of what matters most.",
+    support: "LOW-DEMAND SUPPORT · Essentials, rest and gentle encouragement.",
+    message: "Today we simplify. Only what matters most needs your attention.",
+    priorityHeading: "Only the essentials",
+    priorityMessage: "It's okay to pause projects and postpone non-urgent tasks. Let's make space to regroup.",
+    background: "#FAF5F2",
+    accent: "#594568"
+  }
+};
+
+let currentMode = "full";
+
+function setMode(mode) {
+  currentMode = mode;
+  const data = modes[mode];
+
+  document.querySelectorAll(".mode").forEach(button => {
+    button.classList.remove("selected");
+    button.setAttribute("aria-pressed", "false");
   });
 
-function go(id) {
-  document.getElementById(id).scrollIntoView({behavior:"smooth"});
+  const activeButton = document.getElementById(mode + "Button");
+  activeButton.classList.add("selected");
+  activeButton.setAttribute("aria-pressed", "true");
+
+  document.getElementById("modeTitle").textContent = data.title;
+  document.getElementById("modeDescription").textContent = data.description;
+  document.getElementById("supportLevel").textContent = data.support;
+  document.getElementById("dailyMessage").textContent = data.message;
+  document.getElementById("priorityHeading").textContent = data.priorityHeading;
+  document.getElementById("priorityMessage").textContent = data.priorityMessage;
+
+  document.documentElement.style.setProperty("--accent", data.accent);
+
+  document.getElementById("modeStatus").style.borderLeftColor = data.accent;
 }
 
-function mode(value) {
-  document.getElementById("modeMessage").textContent =
-    "Today's mode: " + value + ". Your pace is allowed to change.";
+setMode("full");
+
+function checkIn(feeling) {
+  const messages = {
+    "Good": "Lovely. Let's make space for what matters today.",
+    "Okay": "Okay is enough. Let's take today one step at a time.",
+    "Overwhelmed": "Let's pause. We can take everything out of your head and sort it together.",
+    "Low energy": "Let's make today gentler. You don't need to do everything."
+  };
+
+  document.getElementById("checkinMessage").textContent = messages[feeling];
 }
 
-function checkin(value) {
-  document.getElementById("moodResult").textContent =
-    "Thank you for checking in. You chose: " + value +
-    ". Take today one step at a time.";
+function addTask() {
+  const input = document.getElementById("taskInput");
+  const value = input.value.trim();
+
+  if (!value) {
+    input.focus();
+    return;
+  }
+
+  const row = document.createElement("div");
+  row.className = "task-row";
+
+  const checkbox = document.createElement("input");
+  checkbox.type = "checkbox";
+  checkbox.addEventListener("change", () => {
+    row.classList.toggle("done", checkbox.checked);
+  });
+
+  const label = document.createElement("span");
+  label.textContent = value;
+
+  row.appendChild(checkbox);
+  row.appendChild(label);
+
+  document.getElementById("taskList").appendChild(row);
+  input.value = "";
+  input.focus();
 }
 
-const conversations = [
-  "What's been the best part of your workday?",
-  "What are you looking forward to this week?",
-  "Tell me something that made you laugh today.",
-  "What's one thing you'd love us to do together?",
-  "How can I make your day a little easier?",
-  "What have you been thinking about lately?"
+const connectionIdeas = [
+  "Send a good morning message and ask what his day looks like.",
+  "Ask him to tell you one interesting thing that happened at work.",
+  "Arrange a little surprise video call when your schedules allow.",
+  "Share a photo of a small moment from your day.",
+  "Tell him one thing you appreciate about him.",
+  "Ask what he is looking forward to when you're together again."
 ];
 
-function suggest() {
-  document.getElementById("suggestion").textContent =
-    conversations[Math.floor(Math.random()*conversations.length)];
+let connectionIndex = 0;
+
+function newConnectionIdea() {
+  connectionIndex = (connectionIndex + 1) % connectionIdeas.length;
+  document.getElementById("connectionIdea").textContent =
+    connectionIdeas[connectionIndex];
 }
 
-const activities = [
-  "Make a little storybook together.",
-  "Have a living-room dance party.",
-  "Draw pictures of your favourite animals.",
-  "Build a blanket fort and read a story.",
-  "Make homemade playdough.",
-  "Go on a little nature treasure hunt."
+const milaIdeas = [
+  "Make up a little story together, with Mila choosing the characters.",
+  "Have a mini dance party to her favourite song.",
+  "Draw pictures of things you love.",
+  "Go on a little nature hunt and collect interesting leaves.",
+  "Build a blanket fort and read a story inside.",
+  "Let Mila help prepare a simple snack.",
+  "Make a little card or picture for Dad."
 ];
 
-function activity() {
-  document.getElementById("activityIdea").textContent =
-    activities[Math.floor(Math.random()*activities.length)];
+let milaIndex = 0;
+
+function newMilaIdea() {
+  milaIndex = (milaIndex + 1) % milaIdeas.length;
+  document.getElementById("milaIdea").textContent = milaIdeas[milaIndex];
 }
 
-function breathe() {
-  document.getElementById("breathing").textContent =
-    "Breathe in gently... 1, 2, 3, 4. Now breathe out slowly... 1, 2, 3, 4, 5, 6. Repeat at your own pace.";
-}
+let breathingInterval = null;
+let breathStep = 0;
 
-function encourage() {
-  const messages = [
-    "You don't have to solve everything today.",
-    "Small steps still move you forward.",
-    "Rest is part of progress.",
-    "You are allowed to make space for yourself.",
-    "You can begin again without starting from zero."
+function startBreathing() {
+  stopBreathing();
+
+  const circle = document.getElementById("breathCircle");
+  const text = document.getElementById("breathText");
+
+  const steps = [
+    {label:"Breathe in", message:"Slowly breathe in.", expand:true},
+    {label:"Breathe out", message:"Gently breathe out.", expand:false}
   ];
-  document.getElementById("encouragement").textContent =
-    messages[Math.floor(Math.random()*messages.length)];
+
+  function updateBreath() {
+    const step = steps[breathStep % 2];
+    circle.textContent = step.label;
+    text.textContent = step.message;
+    circle.classList.toggle("expand", step.expand);
+    breathStep++;
+  }
+
+  updateBreath();
+  breathingInterval = setInterval(updateBreath, 4000);
 }
 
-let seconds = 1500;
+function stopBreathing() {
+  if (breathingInterval) clearInterval(breathingInterval);
+  breathingInterval = null;
+  document.getElementById("breathCircle").classList.remove("expand");
+  document.getElementById("breathCircle").textContent = "Breathe";
+  document.getElementById("breathText").textContent =
+    "Take a comfortable breath. There is no rush.";
+}
+
+let timerSeconds = 25 * 60;
 let timerInterval = null;
 
 function updateTimer() {
-  const mins = Math.floor(seconds/60);
-  const secs = seconds%60;
+  const minutes = Math.floor(timerSeconds / 60);
+  const seconds = timerSeconds % 60;
+
   document.getElementById("timer").textContent =
-    String(mins).padStart(2,"0")+":"+
-    String(secs).padStart(2,"0");
+    String(minutes).padStart(2,"0") + ":" +
+    String(seconds).padStart(2,"0");
 }
 
 function startTimer() {
-  if(timerInterval) return;
-  document.getElementById("focusMessage").textContent =
-    "Your focus session has started. Remember to take a break.";
+  if (timerInterval) return;
+
   timerInterval = setInterval(() => {
-    if(seconds > 0) {
-      seconds--;
+    if (timerSeconds > 0) {
+      timerSeconds--;
       updateTimer();
     } else {
       pauseTimer();
-      document.getElementById("focusMessage").textContent =
-        "Your focus session is complete. Time for a little break!";
+      alert("Your focus session is complete. Take a little break.");
     }
-  },1000);
+  }, 1000);
 }
 
 function pauseTimer() {
   clearInterval(timerInterval);
   timerInterval = null;
-  document.getElementById("focusMessage").textContent =
-    "Focus paused. You can continue when you're ready.";
 }
 
 function resetTimer() {
   pauseTimer();
-  seconds = 1500;
+  timerSeconds = 25 * 60;
   updateTimer();
 }
 
-function addTask() {
-  const input = document.getElementById("taskInput");
-  if(!input.value.trim()) return;
-  const task = document.createElement("div");
-  task.className = "task";
+const encouragements = [
+  "You don't have to do everything at once. One thing at a time is still progress.",
+  "Rest is part of caring for the life you're building.",
+  "Small steps count, even when nobody else sees them.",
+  "You are allowed to change your pace.",
+  "Your needs belong on your list too.",
+  "Connection is built through little moments, not perfect days."
+];
 
-  const label = document.createElement("span");
-  label.textContent = input.value + " ";
-  label.style.cursor = "pointer";
-  label.onclick = () => label.classList.toggle("done");
+let encouragementIndex = 0;
 
-  const remove = document.createElement("button");
-  remove.textContent = "×";
-  remove.className = "secondary";
-  remove.onclick = () => task.remove();
+function newEncouragement() {
+  encouragementIndex =
+    (encouragementIndex + 1) % encouragements.length;
 
-  task.appendChild(label);
-  task.appendChild(remove);
-  document.getElementById("tasks").appendChild(task);
-  input.value = "";
+  document.getElementById("encouragement").textContent =
+    encouragements[encouragementIndex];
 }
+
 </script>
 
 </body>
 </html>
-

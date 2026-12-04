@@ -1,0 +1,1329 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#594568">
+  <meta name="description" content="Between Waves — Find your rhythm. Stay connected. Make room for yourself.">
+  <title>Between Waves</title>
+
+  <style>
+    :root {
+      --velvet: #594568;
+      --moon: #E8DDCB;
+      --ivy: #718DAA;
+      --blush: #F2DDE0;
+      --orchid: #B58BBE;
+      --lemon: #F6EDB8;
+      --peach: #F3C6AE;
+      --cotton: #FAF5F2;
+      --white: #FFFFFF;
+      --ink: #39323D;
+      --muted: #817985;
+      --border: #E9E1E5;
+      --shadow: 0 8px 25px rgba(65, 48, 73, 0.07);
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--cotton);
+      color: var(--ink);
+      font-family: "Segoe UI", Arial, sans-serif;
+      line-height: 1.5;
+    }
+
+    button, input, textarea, select {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .app {
+      min-height: 100vh;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 5%;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      color: var(--velvet);
+      font-family: Georgia, serif;
+      font-size: 27px;
+      font-weight: bold;
+      letter-spacing: -1px;
+    }
+
+    .tagline {
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 1px;
+    }
+
+    .today {
+      color: var(--muted);
+      font-size: 13px;
+      text-align: right;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      max-width: 1500px;
+      margin: auto;
+    }
+
+    .sidebar {
+      min-height: calc(100vh - 80px);
+      padding: 28px 16px;
+      background: #F3EBF1;
+      border-right: 1px solid var(--border);
+    }
+
+    .nav-label {
+      padding: 8px 12px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .nav-button {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      margin: 5px 0;
+      padding: 13px 14px;
+      border: 0;
+      border-radius: 13px;
+      background: transparent;
+      color: var(--ink);
+      text-align: left;
+      transition: 0.2s;
+    }
+
+    .nav-button:hover,
+    .nav-button.active {
+      background: var(--white);
+      color: var(--velvet);
+      box-shadow: var(--shadow);
+    }
+
+    .nav-icon {
+      width: 24px;
+      font-size: 19px;
+      text-align: center;
+    }
+
+    main {
+      min-width: 0;
+      padding: 30px 4%;
+      padding-bottom: 60px;
+    }
+
+    .page {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1, h2, h3 {
+      color: var(--velvet);
+      font-family: Georgia, serif;
+      font-weight: 600;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(27px, 4vw, 38px);
+    }
+
+    h2 {
+      margin-top: 0;
+      font-size: 23px;
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      font-size: 19px;
+    }
+
+    p {
+      margin-top: 5px;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .welcome {
+      position: relative;
+      overflow: hidden;
+      padding: 30px;
+      border-radius: 25px;
+      background: linear-gradient(120deg, #E8DDCB, #F2DDE0, #E8D9EA);
+      box-shadow: var(--shadow);
+    }
+
+    .welcome p {
+      max-width: 570px;
+      color: #574B5B;
+    }
+
+    .welcome-decoration {
+      position: absolute;
+      right: 25px;
+      bottom: -40px;
+      font-size: 125px;
+      opacity: 0.18;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin: 30px 0 15px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 17px;
+    }
+
+    .grid.three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .card {
+      min-width: 0;
+      padding: 21px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .card-icon {
+      margin-bottom: 10px;
+      font-size: 26px;
+    }
+
+    .mode-card {
+      position: relative;
+      min-height: 145px;
+      border: 2px solid transparent;
+      text-align: left;
+      transition: 0.2s;
+    }
+
+    .mode-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .mode-card.selected {
+      border-color: var(--velvet);
+      box-shadow: 0 0 0 3px rgba(89, 69, 104, 0.09);
+    }
+
+    .mode-card strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--velvet);
+      font-family: Georgia, serif;
+      font-size: 19px;
+    }
+
+    .mode-card span {
+      color: #625A65;
+      font-size: 13px;
+    }
+
+    .mode-card.full { background: var(--lemon); }
+    .mode-card.gentle { background: var(--blush); }
+    .mode-card.still { background: var(--moon); }
+
+    .mode-status {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 5px 10px;
+      border-radius: 30px;
+      background: rgba(255,255,255,0.7);
+      color: var(--velvet);
+      font-size: 11px;
+      font-weight: bold;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 12px 13px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      outline: none;
+      background: #FFFCFC;
+      color: var(--ink);
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--orchid);
+      box-shadow: 0 0 0 3px rgba(181,139,190,0.14);
+    }
+
+    textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .btn {
+      padding: 11px 17px;
+      border: 0;
+      border-radius: 11px;
+      background: var(--velvet);
+      color: var(--white);
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    .btn:hover {
+      opacity: 0.88;
+      transform: translateY(-1px);
+    }
+
+    .btn.secondary {
+      background: var(--blush);
+      color: var(--velvet);
+    }
+
+    .btn.light {
+      background: var(--moon);
+      color: var(--velvet);
+    }
+
+    .btn.small {
+      padding: 7px 11px;
+      font-size: 12px;
+    }
+
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 13px;
+    }
+
+    .list-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px;
+      border-radius: 11px;
+      background: var(--cotton);
+      font-size: 14px;
+    }
+
+    .list-item span {
+      flex: 1;
+      overflow-wrap: anywhere;
+    }
+
+    .list-item.done span {
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .list-item button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+    }
+
+    .list-item input[type="checkbox"] {
+      width: auto;
+      accent-color: var(--velvet);
+    }
+
+    .notice {
+      padding: 16px;
+      border-radius: 14px;
+      background: var(--blush);
+      color: var(--velvet);
+      font-size: 14px;
+    }
+
+    .quote {
+      padding: 20px;
+      border-left: 4px solid var(--orchid);
+      border-radius: 10px;
+      background: #F8F0F7;
+      color: var(--velvet);
+      font-family: Georgia, serif;
+      font-size: 18px;
+    }
+
+    .timer {
+      padding: 20px;
+      color: var(--velvet);
+      font-size: 42px;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .breathing-circle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 130px;
+      height: 130px;
+      margin: 20px auto;
+      border-radius: 50%;
+      background: var(--blush);
+      color: var(--velvet);
+      font-family: Georgia, serif;
+      text-align: center;
+    }
+
+    .breathing-circle.active {
+      animation: breathe 8s ease-in-out infinite;
+    }
+
+    @keyframes breathe {
+      0%, 100% { transform: scale(0.85); }
+      50% { transform: scale(1.18); }
+    }
+
+    .footer-note {
+      margin-top: 35px;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 850px) {
+      .layout {
+        display: block;
+      }
+
+      .sidebar {
+        position: fixed;
+        z-index: 10;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        display: flex;
+        justify-content: space-around;
+        min-height: auto;
+        padding: 7px 4px;
+        border-top: 1px solid var(--border);
+        border-right: 0;
+        background: var(--white);
+      }
+
+      .nav-label {
+        display: none;
+      }
+
+      .nav-button {
+        flex-direction: column;
+        gap: 2px;
+        width: auto;
+        min-width: 52px;
+        margin: 0;
+        padding: 6px 5px;
+        font-size: 10px;
+        text-align: center;
+      }
+
+      .nav-icon {
+        font-size: 19px;
+      }
+
+      main {
+        padding: 22px 16px 100px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .topbar {
+        padding: 15px;
+      }
+
+      .brand {
+        font-size: 23px;
+      }
+
+      .tagline {
+        font-size: 10px;
+      }
+
+      .today {
+        max-width: 110px;
+        font-size: 11px;
+      }
+
+      .welcome {
+        padding: 23px;
+      }
+
+      .grid, .grid.three {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        padding: 18px;
+      }
+
+      .mode-card {
+        min-height: auto;
+      }
+
+      .input-row {
+        flex-direction: column;
+      }
+
+      .input-row .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <div>
+      <div class="brand">Between Waves</div>
+      <div class="tagline">Find your rhythm. Stay connected.</div>
+    </div>
+    <div class="today" id="today"></div>
+  </header>
+
+  <div class="layout">
+
+    <aside class="sidebar">
+      <div class="nav-label">Your space</div>
+
+      <button class="nav-button active" data-view="home" onclick="showView('home')">
+        <span class="nav-icon">⌂</span>Home
+      </button>
+
+      <button class="nav-button" data-view="us" onclick="showView('us')">
+        <span class="nav-icon">♡</span>Us
+      </button>
+
+      <button class="nav-button" data-view="family" onclick="showView('family')">
+        <span class="nav-icon">✿</span>Family
+      </button>
+
+      <button class="nav-button" data-view="me" onclick="showView('me')">
+        <span class="nav-icon">☾</span>Me
+      </button>
+
+      <button class="nav-button" data-view="life" onclick="showView('life')">
+        <span class="nav-icon">✧</span>My Life
+      </button>
+    </aside>
+
+    <main>
+
+      <!-- HOME -->
+      <section class="page active" id="home">
+        <div class="welcome">
+          <div class="welcome-decoration">☾</div>
+          <h1>Welcome to your space.</h1>
+          <p>
+            Life comes in waves. Some days are full, some are gentle,
+            and some ask us to pause. You don't have to do everything
+            at once. Let's find today's rhythm.
+          </p>
+        </div>
+
+        <div class="section-heading">
+          <h2>How much support do you need today?</h2>
+        </div>
+
+        <div class="grid three">
+          <button class="card mode-card full" id="mode-full" onclick="setMode('full')">
+            <div class="card-icon">☀️</div>
+            <strong>Full Wave</strong>
+            <span>When everything is happening at once. Extra structure and support.</span>
+            <div class="mode-status" id="status-full">High support</div>
+          </button>
+
+          <button class="card mode-card gentle" id="mode-gentle" onclick="setMode('gentle')">
+            <div class="card-icon">🌸</div>
+            <strong>Gentle Wave</strong>
+            <span>When life feels manageable and you want a comfortable rhythm.</span>
+            <div class="mode-status" id="status-gentle">Balanced support</div>
+          </button>
+
+          <button class="card mode-card still" id="mode-still" onclick="setMode('still')">
+            <div class="card-icon">🌙</div>
+            <strong>Still Waters</strong>
+            <span>When you need to slow down, regroup and focus on essentials.</span>
+            <div class="mode-status" id="status-still">Low-demand support</div>
+          </button>
+        </div>
+
+        <div class="card" style="margin-top:18px">
+          <h3 id="mode-title">Your Full Wave</h3>
+          <p id="mode-message"></p>
+          <div class="notice" id="mode-guidance"></div>
+        </div>
+
+        <div class="section-heading">
+          <h2>Today's priorities</h2>
+        </div>
+
+        <div class="card">
+          <p class="muted">Get the important things out of your head and onto your list.</p>
+          <div class="input-row">
+            <input id="priority-input" placeholder="What needs your attention?">
+            <button class="btn" onclick="addPriority()">Add priority</button>
+          </div>
+          <div class="list" id="priority-list"></div>
+        </div>
+
+        <div class="grid" style="margin-top:18px">
+          <div class="card">
+            <div class="card-icon">🧠</div>
+            <h3>Remember for me</h3>
+            <p>Capture something before it slips your mind.</p>
+            <div class="input-row">
+              <input id="remember-input" placeholder="Remember to...">
+              <button class="btn" onclick="addRemember()">Save</button>
+            </div>
+            <div class="list" id="remember-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">♡</div>
+            <h3>Check in with yourself</h3>
+            <p>There is no right or wrong answer.</p>
+            <select id="daily-energy">
+              <option value="">How are you feeling today?</option>
+              <option>Full of energy</option>
+              <option>Doing okay</option>
+              <option>A little overwhelmed</option>
+              <option>Tired and low on energy</option>
+              <option>Need some quiet time</option>
+            </select>
+            <button class="btn" style="margin-top:10px" onclick="saveCheckin()">Save check-in</button>
+            <p id="checkin-result"></p>
+          </div>
+        </div>
+
+        <div class="grid" style="margin-top:18px">
+          <div class="card">
+            <div class="card-icon">🌷</div>
+            <h3>A little connection</h3>
+            <p id="home-connection">A small moment of connection can make a big difference.</p>
+            <button class="btn secondary" onclick="newConnection()">Give me an idea</button>
+            <button class="btn light" onclick="showView('us')">Go to Us</button>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">🦋</div>
+            <h3>Mommy & Me</h3>
+            <p id="home-family">Make a little space for a moment together.</p>
+            <button class="btn secondary" onclick="newFamilyIdea()">Activity idea</button>
+            <button class="btn light" onclick="showView('family')">Go to Family</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- US -->
+      <section class="page" id="us">
+        <h1>Us ♡</h1>
+        <p class="muted">Connection is built in the little moments, even when distance is part of the story.</p>
+
+        <div class="grid">
+          <div class="card">
+            <div class="card-icon">🌍</div>
+            <h3>Different places, one connection</h3>
+            <p>Choose the time zone where your partner is currently based.</p>
+            <select id="partner-zone" onchange="updateTime()">
+              <option value="America/Belize">Belize</option>
+              <option value="Africa/Johannesburg">South Africa</option>
+              <option value="America/Nassau">Bahamas</option>
+              <option value="America/New_York">New York</option>
+              <option value="Europe/London">United Kingdom</option>
+              <option value="Asia/Dubai">Dubai</option>
+            </select>
+            <div class="notice" style="margin-top:13px">
+              <strong>Your time:</strong> <span id="your-time">--:--</span><br>
+              <strong>Partner's time:</strong> <span id="partner-time">--:--</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">💌</div>
+            <h3>A message for today</h3>
+            <p id="message-idea">A thoughtful message doesn't need to be long.</p>
+            <button class="btn secondary" onclick="messageIdea()">Suggest a message</button>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <h2>Small ways to stay connected</h2>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <h3>☀️ Good morning</h3>
+            <p>Start the day with a little warmth, even when you're far apart.</p>
+            <button class="btn secondary" onclick="setMessage('Good morning, my love. I hope today treats you kindly. I am thinking of you. ❤️')">Morning message</button>
+          </div>
+
+          <div class="card">
+            <h3>🌙 Good night</h3>
+            <p>End the day with reassurance and connection.</p>
+            <button class="btn secondary" onclick="setMessage('Good night, my love. Rest well. Sending you a hug from here. ❤️')">Night message</button>
+          </div>
+
+          <div class="card">
+            <h3>📞 A surprise call</h3>
+            <p>Plan a spontaneous call when both of you have a little breathing room.</p>
+            <button class="btn secondary" onclick="setMessage('Could we surprise each other with a quick call today? Even five minutes would be lovely.')">Call suggestion</button>
+          </div>
+
+          <div class="card">
+            <h3>💬 Conversation starter</h3>
+            <p>Make space for conversations beyond the daily responsibilities.</p>
+            <button class="btn secondary" onclick="setMessage('What was one moment today that made you smile?')">Conversation idea</button>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:18px">
+          <h3>Your connection note</h3>
+          <p>A private space to reflect on what you appreciate, need or want to communicate.</p>
+          <textarea id="relationship-note" placeholder="Write your thoughts here..."></textarea>
+          <button class="btn" style="margin-top:10px" onclick="saveNote()">Save note</button>
+          <p id="note-status"></p>
+        </div>
+
+        <div class="notice" style="margin-top:18px">
+          Connection should feel mutual, safe and freely chosen. This space is for communication and reflection, not monitoring or testing one another.
+        </div>
+      </section>
+
+      <!-- FAMILY -->
+      <section class="page" id="family">
+        <h1>Family ✿</h1>
+        <p class="muted">The little routines, the ordinary moments and the memories you're making together.</p>
+
+        <div class="grid">
+          <div class="card">
+            <div class="card-icon">🌞</div>
+            <h3>Morning routine</h3>
+            <div id="morning-routine" class="list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">🌙</div>
+            <h3>Bedtime routine</h3>
+            <div id="bed-routine" class="list"></div>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <h2>Mommy & Me ideas</h2>
+        </div>
+
+        <div class="card">
+          <p id="family-idea">Choose a simple activity that fits the time, energy and budget you have.</p>
+          <button class="btn secondary" onclick="newFamilyIdea()">Another activity</button>
+        </div>
+
+        <div class="section-heading">
+          <h2>Family reminders</h2>
+        </div>
+
+        <div class="card">
+          <div class="input-row">
+            <input id="family-input" placeholder="School, dance, lunchbox, appointment...">
+            <button class="btn" onclick="addFamilyTask()">Add</button>
+          </div>
+          <div class="list" id="family-list"></div>
+        </div>
+      </section>
+
+      <!-- ME -->
+      <section class="page" id="me">
+        <h1>Me ☾</h1>
+        <p class="muted">You matter here too. Not just what you do for everyone else.</p>
+
+        <div class="grid">
+          <div class="card">
+            <div class="card-icon">♡</div>
+            <h3>How much energy do you have?</h3>
+            <p>Check in without judging yourself.</p>
+            <select id="energy-level">
+              <option value="">Choose your energy level</option>
+              <option>High</option>
+              <option>Medium</option>
+              <option>Low</option>
+              <option>Very low</option>
+            </select>
+            <textarea id="energy-note" placeholder="Anything you want to add?" style="margin-top:10px"></textarea>
+            <button class="btn" style="margin-top:10px" onclick="saveEnergy()">Save reflection</button>
+            <p id="energy-status"></p>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">🌬️</div>
+            <h3>A breathing pause</h3>
+            <p>Breathe in gently as the circle expands, and out as it settles.</p>
+            <div class="breathing-circle" id="breathing-circle">Breathe</div>
+            <button class="btn secondary" onclick="startBreathing()">Start</button>
+            <button class="btn light" onclick="stopBreathing()">Stop</button>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <h2>Private journal</h2>
+        </div>
+
+        <div class="card">
+          <p>Put your thoughts somewhere outside your head.</p>
+          <textarea id="journal" placeholder="Today I am thinking about..."></textarea>
+          <button class="btn" style="margin-top:10px" onclick="saveJournal()">Save journal entry</button>
+          <p id="journal-status"></p>
+        </div>
+
+        <div class="section-heading">
+          <h2>A gentle reminder</h2>
+        </div>
+
+        <div class="quote">
+          You are allowed to be a work in progress. Rest is part of the journey, not a reward you have to earn.
+        </div>
+      </section>
+
+      <!-- MY LIFE -->
+      <section class="page" id="life">
+        <h1>My Life ✧</h1>
+        <p class="muted">Your ideas, your projects, your plans and the things you want to make happen.</p>
+
+        <div class="section-heading">
+          <h2>My task list</h2>
+        </div>
+
+        <div class="card">
+          <div class="input-row">
+            <input id="task-input" placeholder="Add something you need to do...">
+            <button class="btn" onclick="addTask()">Add task</button>
+          </div>
+          <div class="list" id="task-list"></div>
+        </div>
+
+        <div class="grid" style="margin-top:18px">
+          <div class="card">
+            <div class="card-icon">⏳</div>
+            <h3>Focus time</h3>
+            <p>One thing at a time. Start with 25 minutes.</p>
+            <div class="timer" id="timer">25:00</div>
+            <button class="btn" onclick="startTimer()">Start</button>
+            <button class="btn light" onclick="pauseTimer()">Pause</button>
+            <button class="btn secondary" onclick="resetTimer()">Reset</button>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">🌱</div>
+            <h3>Projects in progress</h3>
+            <p>Keep track of the things you are building.</p>
+            <div class="input-row">
+              <input id="project-input" placeholder="Project name...">
+              <button class="btn" onclick="addProject()">Add</button>
+            </div>
+            <div class="list" id="project-list"></div>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <h2>Shopping & household list</h2>
+        </div>
+
+        <div class="card">
+          <div class="input-row">
+            <input id="shopping-input" placeholder="Add an item...">
+            <button class="btn" onclick="addShopping()">Add item</button>
+          </div>
+          <div class="list" id="shopping-list"></div>
+        </div>
+      </section>
+
+      <div class="footer-note">
+        BETWEEN WAVES · Find your rhythm. Stay connected. Make room for yourself.
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<script>
+  const defaults = {
+    mode: "full",
+    priorities: [],
+    reminders: [],
+    tasks: [],
+    projects: [],
+    shopping: [],
+    familyTasks: [],
+    relationshipNote: "",
+    journal: "",
+    routines: {
+      morning: [
+        "Get dressed",
+        "Breakfast",
+        "Brush teeth",
+        "Pack lunchbox",
+        "Check school bag"
+      ],
+      bedtime: [
+        "Bath or wash",
+        "Pajamas",
+        "Brush teeth",
+        "Story or quiet time",
+        "Bedtime"
+      ]
+    },
+    routineDone: {},
+    familyIdeaIndex: 0
+  };
+
+  let data = loadData();
+  let timerSeconds = 25 * 60;
+  let timerInterval = null;
+
+  function loadData() {
+    try {
+      const saved = JSON.parse(localStorage.getItem("betweenWavesData"));
+      return saved ? { ...defaults, ...saved } : structuredClone(defaults);
+    } catch (error) {
+      return structuredClone(defaults);
+    }
+  }
+
+  function saveData() {
+    try {
+      localStorage.setItem("betweenWavesData", JSON.stringify(data));
+    } catch (error) {
+      alert("Your browser could not save this information. Check your browser storage settings.");
+    }
+  }
+
+  function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    })[char]);
+  }
+
+  function updateDate() {
+    document.getElementById("today").textContent =
+      new Date().toLocaleDateString(undefined, {
+        weekday: "long",
+        day: "numeric",
+        month: "long"
+      });
+  }
+
+  function showView(view) {
+    document.querySelectorAll(".page").forEach(page => {
+      page.classList.remove("active");
+    });
+
+    document.getElementById(view).classList.add("active");
+
+    document.querySelectorAll(".nav-button").forEach(button => {
+      button.classList.toggle("active", button.dataset.view === view);
+    });
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+
+    if (view === "us") updateTime();
+  }
+
+  const modeDetails = {
+    full: {
+      title: "Your Full Wave",
+      message: "There's a lot happening. I'll help you carry it, one thing at a time.",
+      guidance: "Let's capture everything, choose what matters first, break bigger tasks into smaller steps and protect time for food, rest and connection."
+    },
+    gentle: {
+      title: "Your Gentle Wave",
+      message: "There's room to breathe. Let's keep a comfortable rhythm.",
+      guidance: "Choose a few priorities, keep your familiar routines and make space for the people and things that matter."
+    },
+    still: {
+      title: "Your Still Waters",
+      message: "You don't have to do it all today. Let's take care of what matters most.",
+      guidance: "Keep only essential tasks. Give yourself permission to pause, simplify and rest. Unfinished tasks can wait."
+    }
+  };
+
+  function setMode(mode) {
+    data.mode = mode;
+    saveData();
+
+    document.querySelectorAll(".mode-card").forEach(card => {
+      card.classList.remove("selected");
+    });
+
+    document.getElementById("mode-" + mode).classList.add("selected");
+
+    document.getElementById("mode-title").textContent = modeDetails[mode].title;
+    document.getElementById("mode-message").textContent = modeDetails[mode].message;
+    document.getElementById("mode-guidance").textContent = modeDetails[mode].guidance;
+
+    document.querySelectorAll(".mode-status").forEach(status => {
+      status.textContent = status.id === "status-" + mode ? "✓ Selected today" :
+        ({full: "High support", gentle: "Balanced support", still: "Low-demand support"}[status.id.replace("status-", "")]);
+    });
+  }
+
+  function renderList(elementId, items, type) {
+    const element = document.getElementById(elementId);
+    if (!element) return;
+
+    element.innerHTML = "";
+
+    if (!items.length) {
+      element.innerHTML = '<p class="muted">Nothing here yet.</p>';
+      return;
+    }
+
+    items.forEach((item, index) => {
+      const row = document.createElement("div");
+      row.className = "list-item" + (item.done ? " done" : "");
+
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.checked = !!item.done;
+      checkbox.setAttribute("aria-label", "Mark item complete");
+      checkbox.addEventListener("change", () => {
+        item.done = checkbox.checked;
+        saveData();
+        renderAll();
+      });
+
+      const label = document.createElement("span");
+      label.textContent = item.text;
+
+      const remove = document.createElement("button");
+      remove.textContent = "✕";
+      remove.setAttribute("aria-label", "Delete item");
+      remove.addEventListener("click", () => {
+        data[type].splice(index, 1);
+        saveData();
+        renderAll();
+      });
+
+      row.append(checkbox, label, remove);
+      element.appendChild(row);
+    });
+  }
+
+  function addToList(inputId, type) {
+    const input = document.getElementById(inputId);
+    const value = input.value.trim();
+
+    if (!value) return;
+
+    data[type].push({ text: value, done: false });
+    input.value = "";
+    saveData();
+    renderAll();
+  }
+
+  function addPriority() {
+    addToList("priority-input", "priorities");
+  }
+
+  function addRemember() {
+    addToList("remember-input", "reminders");
+  }
+
+  function addTask() {
+    addToList("task-input", "tasks");
+  }
+
+  function addProject() {
+    addToList("project-input", "projects");
+  }
+
+  function addShopping() {
+    addToList("shopping-input", "shopping");
+  }
+
+  function addFamilyTask() {
+    addToList("family-input", "familyTasks");
+  }
+
+  function renderRoutines() {
+    ["morning", "bedtime"].forEach(type => {
+      const element = document.getElementById(type === "morning" ? "morning-routine" : "bed-routine");
+      element.innerHTML = "";
+
+      data.routines[type].forEach((item, index) => {
+        const key = type + index;
+        const row = document.createElement("div");
+        row.className = "list-item" + (data.routineDone[key] ? " done" : "");
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = !!data.routineDone[key];
+        checkbox.addEventListener("change", () => {
+          data.routineDone[key] = checkbox.checked;
+          saveData();
+          renderRoutines();
+        });
+
+        const label = document.createElement("span");
+        label.textContent = item;
+
+        row.append(checkbox, label);
+        element.appendChild(row);
+      });
+    });
+  }
+
+  function renderAll() {
+    renderList("priority-list", data.priorities, "priorities");
+    renderList("remember-list", data.reminders, "reminders");
+    renderList("task-list", data.tasks, "tasks");
+    renderList("project-list", data.projects, "projects");
+    renderList("shopping-list", data.shopping, "shopping");
+    renderList("family-list", data.familyTasks, "familyTasks");
+    renderRoutines();
+    setMode(data.mode);
+  }
+
+  function saveCheckin() {
+    const value = document.getElementById("daily-energy").value;
+    if (!value) return;
+
+    document.getElementById("checkin-result").textContent =
+      "Your check-in has been saved: " + value + ".";
+    data.lastCheckin = value;
+    saveData();
+  }
+
+  const connectionIdeas = [
+    "Send a message just to say you're thinking of them.",
+    "Share one little highlight from your day.",
+    "Ask about something they mentioned earlier.",
+    "Plan a short call when you both have time.",
+    "Share a photo of an ordinary moment from your day.",
+    "Tell someone one thing you appreciate about them."
+  ];
+
+  function newConnection() {
+    const idea = connectionIdeas[Math.floor(Math.random() * connectionIdeas.length)];
+    document.getElementById("home-connection").textContent = idea;
+  }
+
+  const familyIdeas = [
+    "Have a little story time together and let your child choose the book.",
+    "Draw pictures together and make up a story about them.",
+    "Go outside and look for leaves, birds or interesting little things.",
+    "Build a blanket fort and have a cosy snack inside.",
+    "Make a simple homemade puzzle or matching game.",
+    "Have a mini dance party with your favourite songs.",
+    "Let your child help prepare a simple snack.",
+    "Draw or paint flowers, animals or imaginary creatures."
+  ];
+
+  function newFamilyIdea() {
+    const idea = familyIdeas[Math.floor(Math.random() * familyIdeas.length)];
+    document.getElementById("family-idea").textContent = idea;
+
+    const homeIdea = document.getElementById("home-family");
+    if (homeIdea) homeIdea.textContent = idea;
+  }
+
+  const messageIdeas = [
+    "Good morning, my love. I hope today treats you kindly. I'm thinking of you. ❤️",
+    "What's one thing you're looking forward to today?",
+    "I know your days can be busy. Just wanted to remind you that I'm thinking of you.",
+    "Tell me something about your day that I wouldn't know unless I asked.",
+    "I wish I could give you a hug right now. Sending one from here. ❤️",
+    "Let's find a little time for just us today, even if it's only a few minutes."
+  ];
+
+  function messageIdea() {
+    const message = messageIdeas[Math.floor(Math.random() * messageIdeas.length)];
+    setMessage(message);
+  }
+
+  function setMessage(message) {
+    document.getElementById("message-idea").textContent = message;
+  }
+
+  function updateTime() {
+    const zone = document.getElementById("partner-zone").value;
+
+    document.getElementById("your-time").textContent =
+      new Date().toLocaleTimeString("en-ZA", {
+        timeZone: "Africa/Johannesburg",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+
+    document.getElementById("partner-time").textContent =
+      new Date().toLocaleTimeString("en-US", {
+        timeZone: zone,
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+  }
+
+  function saveNote() {
+    data.relationshipNote = document.getElementById("relationship-note").value;
+    saveData();
+    document.getElementById("note-status").textContent = "Your note has been saved on this device.";
+  }
+
+  function saveEnergy() {
+    const level = document.getElementById("energy-level").value;
+    const note = document.getElementById("energy-note").value;
+
+    if (!level) {
+      document.getElementById("energy-status").textContent = "Choose an energy level first.";
+      return;
+    }
+
+    data.energyReflection = { level, note, date: new Date().toISOString() };
+    saveData();
+    document.getElementById("energy-status").textContent = "Reflection saved on this device.";
+  }
+
+  function saveJournal() {
+    data.journal = document.getElementById("journal").value;
+    saveData();
+    document.getElementById("journal-status").textContent = "Your journal entry has been saved on this device.";
+  }
+
+  let breathingTimeout = null;
+
+  function startBreathing() {
+    const circle = document.getElementById("breathing-circle");
+    circle.classList.add("active");
+    circle.textContent = "Breathe gently";
+  }
+
+  function stopBreathing() {
+    const circle = document.getElementById("breathing-circle");
+    circle.classList.remove("active");
+    circle.textContent = "Breathe";
+  }
+
+  function updateTimerDisplay() {
+    const minutes = Math.floor(timerSeconds / 60);
+    const seconds = timerSeconds % 60;
+
+    document.getElementById("timer").textContent =
+      String(minutes).padStart(2, "0") + ":" +
+      String(seconds).padStart(2, "0");
+  }
+
+  function startTimer() {
+    if (timerInterval) return;
+
+    if (timerSeconds <= 0) timerSeconds = 25 * 60;
+
+    timerInterval = setInterval(() => {
+      timerSeconds--;
+      updateTimerDisplay();
+
+      if (timerSeconds <= 0) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        alert("Your focus session is complete. Take a little break.");
+      }
+    }, 1000);
+  }
+
+  function pauseTimer() {
+    clearInterval(timerInterval);
+    timerInterval = null;
+  }
+
+  function resetTimer() {
+    pauseTimer();
+    timerSeconds = 25 * 60;
+    updateTimerDisplay();
+  }
+
+  function initialise() {
+    updateDate();
+
+    document.getElementById("relationship-note").value = data.relationshipNote || "";
+    document.getElementById("journal").value = data.journal || "";
+
+    if (data.lastCheckin) {
+      document.getElementById("daily-energy").value = data.lastCheckin;
+    }
+
+    if (data.energyReflection) {
+      document.getElementById("energy-level").value = data.energyReflection.level || "";
+      document.getElementById("energy-note").value = data.energyReflection.note || "";
+    }
+
+    renderAll();
+    updateTime();
+    updateTimerDisplay();
+  }
+
+  initialise();
+</script>
+
+</body>
+</html>
